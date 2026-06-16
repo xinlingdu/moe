@@ -1,0 +1,85 @@
+_target_: mode.models.smodp_agent.SMoDPAgent
+_recursive_: false
+multistep: ${multistep}
+use_lr_scheduler: True
+entropy_gamma: 0.01
+router_z_delta: 0.001
+use_proprio: False
+seed: ${seed}
+sampler_type: 'ddim'
+num_sampling_steps: 10
+sigma_data: 0.5
+sigma_min: 0.001
+sigma_max: 80
+noise_scheduler: 'exponential'
+sigma_sample_density_type: 'loglogistic'
+act_window_size: ${act_seq_len}
+action_dim: ${act_dim}
+latent_dim: 1024
+obs_enc_dim: ${obs_dim}
+cond_dim: 512
+resnet_type: '50'
+
+# SMoDP-specific
+lambda_inter: 0.1
+lambda_intra: 0.1
+contrastive_temperature: 0.1
+keep_ratio: 0.1
+skill_annotations_path: null
+transfer_mode: False
+
+optimizer:
+  _target_: torch.optim.AdamW
+  transformer_weight_decay: 0.05
+  obs_encoder_weight_decay: 0.05
+  learning_rate: 1e-4
+  betas: [0.9, 0.95]
+
+lr_scheduler:
+  lr_scheduler:
+    init_lr: 1e-4
+    init_lr_scale: 0.1
+    final_lr_scale: 1e-6
+    total_steps: 45000
+    phase_ratio: "(0.02, 0.08, 0.9)"
+    lr: 1e-4
+
+model:
+  _target_: mode.models.edm_diffusion.score_wrappers.GCDenoiser
+  _recursive_: false
+
+  sigma_data: ${model.sigma_data}
+
+  inner_model:
+    _target_: mode.models.networks.smodp_dit.SMoDPDiT
+    action_dim: ${datamodule.action_space}
+    goal_dim: ${model.cond_dim}
+    obs_dim: 2048
+    goal_conditioned: True
+    use_proprio: ${model.use_proprio}
+    state_dim: ${proprio_dims}
+    embed_dim: ${model.latent_dim}
+    n_layers: 6
+    goal_seq_len: 1
+    obs_seq_len: ${obs_seq_len}
+    action_seq_len: ${act_seq_len}
+    embed_pdrob: 0
+    goal_drop: 0.1
+    attn_pdrop: 0.3
+    mlp_pdrop: 0.1
+    n_heads: 8
+    device: ${device}
+    linear_output: True
+    num_experts: 4
+    top_k: 2
+    router_temperature: 1.0
+    d_skill: 512
+    skill_n_heads: 4
+    use_noise_token_as_input: True
+    init_style: 'olmoe'
+
+
+language_goal:
+  _target_:  mode.models.networks.clip_lang_encoder.LangClip
+  _recursive_: false
+  model_name: ${clip_lang_model_name}
