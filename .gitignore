@@ -163,6 +163,10 @@ cython_debug/
 /outputs
 wandb
 
+# Generated local skill annotation artifacts
+/annotations/
+/data/lerobot_libero_sample/
+
 # PyCharm
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
 #  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore

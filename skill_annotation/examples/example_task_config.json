@@ -1,0 +1,6 @@
+{
+  "task_name": "pick up the cup and place it on the plate",
+  "object_list": ["cup", "plate", "table"],
+  "first_episode_id": "demo_000001",
+  "output_dir": "/home/dxl/MOE/annotations/pick_cup_place_plate"
+}

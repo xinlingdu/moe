@@ -1,0 +1,11 @@
+{
+  "task_name": "pick up the cup and place it on the plate",
+  "task_skill_count": 5,
+  "skill_details": [
+    {"skill_number": 1, "temporal_boundary": [0.1, 1.5], "description": "approach cup"},
+    {"skill_number": 2, "temporal_boundary": [1.6, 3.0], "description": "grasp cup"},
+    {"skill_number": 3, "temporal_boundary": [3.0, 5.5], "description": "move cup to plate"},
+    {"skill_number": 4, "temporal_boundary": [5.5, 7.0], "description": "place cup on plate"},
+    {"skill_number": 5, "temporal_boundary": [7.0, 7.8], "description": "release cup"}
+  ]
+}
